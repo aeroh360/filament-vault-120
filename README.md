@@ -4,7 +4,7 @@ Secador e armário de filamento para impressora 3D feito dentro de um aquário d
 
 > English summary: [README.en.md](README.en.md)
 
-**Estado do projeto: em construção.** As peças da zona técnica (adaptador, gaveta, duto) estão sendo impressas e validadas uma a uma. O que já foi testado e o que falta está em [docs/validacao.md](docs/validacao.md). Nada aqui foi medido em operação ainda: a umidade de 20 % é o objetivo de projeto, não um resultado.
+**Estado do projeto: em construção.** A eletrônica e o controle foram testados em bancada. As peças da zona técnica (adaptador, gaveta, duto) estão sendo impressas e validadas uma a uma. O que já foi testado e o que falta está em [docs/validacao.md](docs/validacao.md). Nada aqui foi medido em operação ainda: a umidade de 20 % é o objetivo de projeto, não um resultado.
 
 ## Como funciona
 
@@ -24,9 +24,10 @@ A troca da sílica não exige abrir o aquário: levanta-se a tampa pequena, tira
 
 | Pasta | Conteúdo |
 |---|---|
-| [`stl/`](stl) | As 6 peças impressas: gaveta, tampa da gaveta, adaptador do cooler, duto, pé do piso e anel de borda |
+| [`stl/`](stl) | Peças impressas: gaveta, tampa, adaptador, duto, luva do cooler, anel de borda e pés; piso impresso em teste |
 | [`desenhos/`](desenhos) | Desenho técnico em 4 folhas A3 (PDF e PNG) e os PDFs para pedir o corte do MDF |
 | [`cad/`](cad) | Scripts em Python que geram os STLs e os desenhos a partir dos mesmos parâmetros |
+| [`esphome/`](esphome) e [`node-red/`](node-red) | Firmware do ESP8266 e gerador do fluxo de controle |
 | [`docs/`](docs) | Projeto, lista de peças, montagem, elétrica, pedido do MDF e estado da validação |
 
 ## Lista de peças
@@ -40,11 +41,12 @@ A troca da sílica não exige abrir o aquário: levanta-se a tampa pequena, tira
 | Adaptador do cooler | `adaptador-gaveta.stl` | 1 |
 | Duto de 186 mm | `duto.stl` | 1 |
 | Pé do piso Ø24 × 40 | `pe-piso.stl` | 17 |
+| Luva de vedação do cooler | `luva-cooler.stl` | 1 |
 | Anel de borda Ø200 × 4 | `anel-borda.stl` | 12 |
 
 **Cortadas sob medida** (MDF de 6 mm, corte a laser ou CNC): piso 783 × 283 mm com 3 furos e uma janela; tampa T 178 × 298 mm com abertura e furo de cabos; tampa R 619 × 298 mm lisa. Os PDFs prontos para enviar ao fornecedor estão em `desenhos/`.
 
-**Eletrônica e outros:** cooler de 4 fios PWM de 92 mm (12 V, 0,6 A), microcontrolador ESP8266 ou ESP32, sensor de umidade (Si7021 ou equivalente), fonte de 12 V, sílica-gel laranja (cerca de 0,8 kg por gaveta), fita de espuma EPDM e 8 parafusos. A lista completa está na folha 3 do desenho e em [docs/projeto.md](docs/projeto.md).
+**Eletrônica e outros:** cooler de 4 fios PWM de 92 mm (12 V, 0,6 A), microcontrolador ESP8266 ou ESP32, sensor de umidade (Si7021 ou equivalente), fonte de 12 V, sílica-gel laranja (cerca de 0,8 kg por gaveta), fita de espuma EPDM, silicone, um diodo de sinal (1N4148) e 8 parafusos. A lista completa está na folha 3 do desenho e em [docs/projeto.md](docs/projeto.md).
 
 ## Gerar os arquivos
 

@@ -145,6 +145,20 @@ def duto(h=None):
     return cam
 
 
+FAN_REAL = 25.1                          # medido com paquimetro (Delta AUB0912VH e' a versao fina; FAN_T=38 foi premissa errada do duto)
+LUVA_H, LUVA_WALL = FAN_REAL - 0.5, 1.2  # 0,5 mm a menos que o cooler: o cordao de silicone preenche
+LUVA_NOTCH_W, LUVA_NOTCH_D = 10.0, 10.0  # entalhe aberto na base para o cabo do cooler
+
+
+def luva():
+    """Luva de vedacao: quadrado 114 (igual aos flanges), parede 1,2 mm, fecha a cintura do cooler.
+    Os parafusos (CLAMP=53, raio 2) ficam por dentro: folga = CLAMP + 2 ate a parede interna."""
+    anel = sq(AD_FLANGE).difference(sq(AD_FLANGE - 2 * LUVA_WALL))
+    entalhe = box(-LUVA_NOTCH_W / 2, AD_FLANGE / 2 - LUVA_WALL - 1.0, LUVA_NOTCH_W / 2, AD_FLANGE / 2 + 1.0)
+    # o cabo do cooler sai pelo lado do adesivo (lado da saida do ar), que fica para baixo: entalhe na borda de baixo
+    return [(anel.difference(entalhe), 0.0, LUVA_NOTCH_D), (anel, LUVA_NOTCH_D, LUVA_H)]
+
+
 def pe(h=40.0):
     """Pe do piso: Ø24 com aba Ø32 x 2 (cola no vidro com fita dupla-face); topo plano para o MDF."""
     return [(C(16.0), 0.0, 2.0), (C(12.0), 2.0, h)]
@@ -160,7 +174,7 @@ def anel_borda():
 
 
 def main():
-    saidas = {"anel-borda.stl": anel_borda(), "pe-piso.stl": pe(float(os.environ.get("FEET_H", 40.0))), "gaveta.stl": gaveta(), "tampa-gaveta.stl": tampa(), "adaptador-gaveta.stl": adaptador(), "duto.stl": duto()}
+    saidas = {"anel-borda.stl": anel_borda(), "pe-piso.stl": pe(float(os.environ.get("FEET_H", 40.0))), "gaveta.stl": gaveta(), "tampa-gaveta.stl": tampa(), "adaptador-gaveta.stl": adaptador(), "duto.stl": duto(), "luva-cooler.stl": luva()}
     for nome, cam in saidas.items():
         gb.gravar(malha(cam), os.path.join(STL_DIR, nome))
         v = volume(cam)
