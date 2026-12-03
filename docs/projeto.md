@@ -32,12 +32,13 @@
 - **Pé do piso** (`pe-piso.stl`): coluna de Ø24 com aba de Ø32, colada ao vidro com fita dupla-face.
 - **Anel de borda** (`anel-borda.stl`): anel Ø200/Ø192 × 4 mm, com 6 ranhuras de 10 mm. Apoia só na borda do flange do carretel, que tem o mesmo diâmetro nas marcas testadas, e abre a folga por onde o ar sai entre os carretéis.
 
-A pilha da zona técnica, de baixo para cima: piso de MDF, duto, cooler (38 mm), adaptador, gaveta, tampa T de MDF e tampa da gaveta. Os 4 parafusos dos cantos (autoatarraxantes de cerca de 4 × 50 mm) atravessam o adaptador, passam fora do cooler e entram nos furos-guia do duto. O cooler fica prensado entre os dois, com fita de espuma para vedar.
+A pilha da zona técnica, de baixo para cima: piso de MDF, duto, cooler (25,1 mm no exemplar usado; o desenho previa 38) com a luva de vedação, adaptador, gaveta, tampa T de MDF e tampa da gaveta. Os 4 parafusos dos cantos (autoatarraxantes de cerca de 4 × 50 mm) atravessam o adaptador, passam fora do cooler e entram nos furos-guia do duto. O cooler fica prensado entre os dois e a luva fecha a volta dele; não vai espuma nas faces.
 
 ## Decisões e alternativas descartadas
 
 Registro do que foi tentado, para quem quiser adaptar:
 
+- **Piso impresso:** alternativa em teste quando não se consegue o corte do MDF (veja [montagem.md](montagem.md#piso-impresso-em-teste)). Os desenhos em `desenhos/vault120_*` ainda mostram o MDF e o cooler de 38 mm.
 - **Piso em acrílico:** inviável de conseguir. Trocado por PVC espumado e depois por MDF de 6 mm, que o fornecedor corta a laser. O MDF absorve umidade: todas as faces, bordas e paredes dos furos precisam ser seladas com tinta e curadas por alguns dias antes de montar.
 - **Cartucho de sílica em tubos de PVC, com telas e cordas:** complicado demais para trocar. Trocado por uma gaveta única.
 - **Gaveta horizontal:** não cabia na zona técnica (sobrava 11 mm até o vidro). Trocada pela gaveta vertical sobre o cooler.

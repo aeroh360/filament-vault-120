@@ -1,0 +1,73 @@
+# Filament Vault 120: cooler de 4 fios num NodeMCU (ESP8266).
+# PWM em D5 ATRAVES de diodo (faixa no D5) ou transistor: ver docs/eletrica.md. Tacometro em D6.
+# wifi_ssid e wifi_password ficam no secrets.yaml. Acrescente a sua chave em api: encryption:.
+
+esphome:
+  name: vault-120
+  on_boot:                      # comeca em 100 %, igual ao controle deslizante
+    then:
+      - output.set_level:
+          id: pwm_cooler
+          level: 100%
+      - script.execute: vigia_comando
+
+esp8266:
+  board: nodemcuv2
+
+logger:
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+output:
+  - platform: esp8266_pwm
+    id: pwm_cooler
+    pin: D5
+    frequency: 25000 Hz
+
+# Modo de seguranca: 10 minutos sem comando = cooler em 40 %
+script:
+  - id: vigia_comando
+    mode: restart
+    then:
+      - delay: 10min
+      - output.set_level:
+          id: pwm_cooler
+          level: 40%
+      - lambda: id(velocidade_cooler).publish_state(40);
+
+number:
+  - platform: template
+    name: "Cooler velocidade"
+    id: velocidade_cooler
+    unit_of_measurement: "%"
+    min_value: 0
+    max_value: 100
+    step: 5
+    optimistic: true
+    initial_value: 100
+    set_action:
+      - script.execute: vigia_comando
+      - output.set_level:
+          id: pwm_cooler
+          level: !lambda "return x / 100.0;"
+
+sensor:
+  - platform: pulse_counter
+    name: "Cooler RPM"
+    pin:
+      number: D6
+      mode:
+        input: true
+        pullup: true          # dispensa o resistor externo
+    unit_of_measurement: "RPM"
+    accuracy_decimals: 0
+    update_interval: 5s
+    filters:
+      - multiply: 0.5         # 2 pulsos por volta

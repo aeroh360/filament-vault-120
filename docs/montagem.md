@@ -42,10 +42,32 @@ Estimativas do Bambu Studio (varia com o filamento): adaptador sozinho 37 g em 1
 1. Sele o MDF (piso e tampas) com tinta em todas as faces, bordas e furos e deixe curar.
 2. Cole os pés ao vidro com fita dupla-face, nas posições da folha 4 do desenho, e apoie o piso neles.
 3. Prenda o duto ao piso com 4 parafusos de madeira (~3,5 × 16) pela aba de 130 mm, alinhado à janela de 80 × 80.
-4. Ponha o cooler sobre o flange do duto (com fita de espuma), com a entrada de ar para cima e o cabo virado para o lado do furo de cabos da tampa. Ponha o adaptador por cima e prenda tudo com os 4 parafusos autoatarraxantes dos cantos.
+4. Ponha o cooler sobre o flange do duto, **sem espuma nas faces**, com a entrada de ar para cima e o lado do adesivo (saída do ar) para baixo. O cabo sai pelo entalhe da [luva de vedação](#luva-de-vedação-do-cooler). Ponha o adaptador por cima e prenda tudo com os 4 parafusos autoatarraxantes dos cantos.
 5. Monte as torres: carretel, anel de borda, carretel, e assim por diante, centradas nos furos Ø60 do piso.
 6. Encaixe a gaveta de sílica na luva e feche com a tampa T e a tampa da gaveta. Passe os cabos pelo passa-cabos Ø20 da tampa T.
 
 ## Cabo do cooler
 
 O cooler sai da fábrica com cabo curto. Do cooler até o furo de cabos da tampa são cerca de 40 cm. Use uma extensão de ventilador de PC de **4 pinos com PWM**, macho numa ponta e fêmea na outra, de 25 a 30 cm. Não serve o extensor de LED RGB, que parece igual mas tem outra pinagem e conector fêmea nas duas pontas.
+
+## Luva de vedação do cooler
+
+O cooler usado mede **25,1 mm** de espessura, não os 38 mm previstos no duto. A luva (`luva-cooler.stl`, 114 × 114 × 24,6 mm) fecha a volta dele por fora dos parafusos, com um entalhe na borda de baixo para o cabo. Fica 0,5 mm mais baixa que o cooler, e um cordão de silicone preenche a diferença.
+
+- **Testado em bancada:** o ar só escapa pelo entalhe, ainda aberto, e a saída do duto tem vento forte.
+- **Pendente:** silicone nas emendas e fita autofusão no entalhe, cura de 24 h e novo teste.
+
+## Piso impresso (em teste)
+
+Alternativa ao piso de MDF, para quem não consegue o corte: 8 placas de 8 mm (pele de 3 mm e nervuras), impressas com a face de cima na mesa e sem suporte, apoiadas em pés com 4 pinos. O topo continua 46 mm acima do vidro, com pés de 38 mm.
+
+| Arquivo | Conteúdo |
+|---|---|
+| `cupom-pino.stl` | 50 × 50 mm com 4 furos: **imprima primeiro**, com um pé, para testar o encaixe |
+| `placa-1.stl`, `placa-2.stl` | as 2 primeiras das 8 placas |
+| `pe-pino-38.stl` | pé com pinos |
+| `pe-pino-32.stl` | pé mais baixo, para apoiar sobre um remendo de 6 mm no fundo |
+
+As posições dos pés estão em [`desenhos/planta-fundo.png`](../desenhos/planta-fundo.png). Os remendos e travas desenhados são os do aquário deste projeto: ajuste `cad/gerar_planta_fundo.py` ao seu. Vede as emendas e a borda com fita de alumínio.
+
+**Estado:** encaixe do pino, teste de peso (cerca de 5 kg por 1 a 2 dias) e as outras 6 placas ainda não foram feitos. A placa 1 fatiada deu 105 g e 3 h.

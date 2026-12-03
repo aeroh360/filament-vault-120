@@ -4,7 +4,7 @@ A 3D-printer filament dry box built inside an **80 × 30 × 50 cm glass aquarium
 
 > Documentation is in Brazilian Portuguese ([README.md](README.md) and [docs/](docs)). This page is a summary.
 
-**Status: work in progress.** The technical-zone parts (adapter, drawer, duct) are being printed and checked one by one. See [docs/validacao.md](docs/validacao.md) for what was tested and what is still open. Nothing has been measured in operation yet: 20 % RH is the design goal, not a result.
+**Status: work in progress.** Electronics and control were bench-tested. Do not wire the fan PWM pin straight to the ESP8266 (it sat at 4.02 V): use a signal diode, see [docs/eletrica.md](docs/eletrica.md). A printed floor (alternative to MDF) is being tested. The technical-zone parts (adapter, drawer, duct) are being printed and checked one by one. See [docs/validacao.md](docs/validacao.md) for what was tested and what is still open. Nothing has been measured in operation yet: 20 % RH is the design goal, not a result.
 
 ## How it works
 
@@ -25,6 +25,7 @@ Swapping the silica does not require opening the aquarium: lift the small lid, p
 | [`stl/`](stl) | The 6 printed parts: drawer, drawer lid, fan adapter, duct, floor foot, rim ring |
 | [`desenhos/`](desenhos) | 4-sheet A3 technical drawing (PDF and PNG) and the PDFs used to order the MDF cuts |
 | [`cad/`](cad) | Python scripts that generate the STLs and drawings from one set of parameters |
+| [`esphome/`](esphome), [`node-red/`](node-red) | ESP8266 firmware and control flow generator |
 | [`docs/`](docs) | Design notes, assembly, electronics, MDF order and validation status (Portuguese) |
 
 ## Parts
