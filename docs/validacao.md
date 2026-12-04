@@ -1,6 +1,6 @@
 # Estado da validação
 
-Atualizado em 02/12/2026. Este projeto é construído e testado passo a passo; a tabela diz o que foi realmente conferido.
+Atualizado em 04/12/2026. Este projeto é construído e testado passo a passo; a tabela diz o que foi realmente conferido.
 
 | Etapa | Estado |
 |---|---|
@@ -12,7 +12,11 @@ Atualizado em 02/12/2026. Este projeto é construído e testado passo a passo; a
 | Duto (mesa 3) | Impresso |
 | Tampa da gaveta | **Impressa e conferida** |
 | Luva de vedação do cooler | **Testada em bancada** sem silicone; vedação final pendente |
-| Piso impresso | STLs de teste gerados; encaixe e peso pendentes |
+| Cupom do pino do piso | **Testado:** furo de 5,4 mm e pino de 5,0 mm encaixam bem |
+| Piso impresso, placa 1 | **Impressa** (PLA+, 2 paredes), com empeno menor que 1 mm |
+| Piso impresso, peso | **Testado em bancada:** placa 1 sobre 5 pés, com 5 caixas de carretel de 1 kg em cima, sem mudança percebida. Deformação lenta ao longo de semanas não foi testada |
+| Piso impresso, placas 2 a 8 | STLs prontos; impressão e encaixe entre placas pendentes |
+| Fonte de 12 V e alimentação do ESP | Definitivas em uso: fonte de 12 V para o cooler e carregador USB para o ESP |
 | Caixa do ESP e suporte do sensor | A projetar |
 | Fixação do cooler com os parafusos | Pendente |
 | ESPHome (PWM pelo diodo, tacômetro) | **Testado em bancada** |
@@ -27,5 +31,5 @@ Atualizado em 02/12/2026. Este projeto é construído e testado passo a passo; a
 - Diâmetro externo real dos carretéis: as torres a 204 mm aceitam até Ø201.
 - Se a pessoa distingue a sílica laranja seca da saturada. Alternativas: pesar a gaveta (a sílica satura +10 a 20 %) ou alerta pelo sensor.
 - Valor absoluto do RPM lido (a velocidade responde ao PWM de 25 kHz).
-- Fonte de 12 V definitiva.
+- Diodo ou transistor definitivo no fio de PWM.
 - Vedação das tampas e do passa-cabos: define se a caixa fica perto de 20 % ou em 25 a 30 %.

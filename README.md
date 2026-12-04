@@ -24,7 +24,7 @@ A troca da sílica não exige abrir o aquário: levanta-se a tampa pequena, tira
 
 | Pasta | Conteúdo |
 |---|---|
-| [`stl/`](stl) | Peças impressas: gaveta, tampa, adaptador, duto, luva do cooler, anel de borda e pés; piso impresso em teste |
+| [`stl/`](stl) | Peças impressas: gaveta, tampa, adaptador, duto, luva do cooler, anel de borda, pés e piso impresso |
 | [`desenhos/`](desenhos) | Desenho técnico em 4 folhas A3 (PDF e PNG) e os PDFs para pedir o corte do MDF |
 | [`cad/`](cad) | Scripts em Python que geram os STLs e os desenhos a partir dos mesmos parâmetros |
 | [`esphome/`](esphome) e [`node-red/`](node-red) | Firmware do ESP8266 e gerador do fluxo de controle |
@@ -43,6 +43,8 @@ A troca da sílica não exige abrir o aquário: levanta-se a tampa pequena, tira
 | Pé do piso Ø24 × 40 | `pe-piso.stl` | 17 |
 | Luva de vedação do cooler | `luva-cooler.stl` | 1 |
 | Anel de borda Ø200 × 4 | `anel-borda.stl` | 12 |
+
+**Piso impresso (alternativa ao piso de MDF):** `placa-1.stl` a `placa-8.stl`, 15 × `pe-pino-38.stl` e 2 × `pe-pino-32.stl`, no lugar do MDF e do `pe-piso.stl`. Veja [montagem.md](docs/montagem.md#piso-impresso).
 
 **Cortadas sob medida** (MDF de 6 mm, corte a laser ou CNC): piso 783 × 283 mm com 3 furos e uma janela; tampa T 178 × 298 mm com abertura e furo de cabos; tampa R 619 × 298 mm lisa. Os PDFs prontos para enviar ao fornecedor estão em `desenhos/`.
 

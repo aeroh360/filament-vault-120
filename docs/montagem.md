@@ -57,17 +57,27 @@ O cooler usado mede **25,1 mm** de espessura, não os 38 mm previstos no duto. A
 - **Testado em bancada:** o ar só escapa pelo entalhe, ainda aberto, e a saída do duto tem vento forte.
 - **Pendente:** silicone nas emendas e fita autofusão no entalhe, cura de 24 h e novo teste.
 
-## Piso impresso (em teste)
+## Piso impresso
 
-Alternativa ao piso de MDF, para quem não consegue o corte: 8 placas de 8 mm (pele de 3 mm e nervuras), impressas com a face de cima na mesa e sem suporte, apoiadas em pés com 4 pinos. O topo continua 46 mm acima do vidro, com pés de 38 mm.
+Alternativa ao piso de MDF, para quem não consegue o corte: 8 placas de 8 mm (pele de 3 mm e nervuras), impressas com a face de cima na mesa e sem suporte, apoiadas em 17 pés com 4 pinos. O topo continua 46 mm acima do vidro, com pés de 38 mm.
 
 | Arquivo | Conteúdo |
 |---|---|
 | `cupom-pino.stl` | 50 × 50 mm com 4 furos: **imprima primeiro**, com um pé, para testar o encaixe |
-| `placa-1.stl`, `placa-2.stl` | as 2 primeiras das 8 placas |
-| `pe-pino-38.stl` | pé com pinos |
-| `pe-pino-32.stl` | pé mais baixo, para apoiar sobre um remendo de 6 mm no fundo |
+| `placa-1.stl` a `placa-4.stl` | fileira de um lado do aquário |
+| `placa-5.stl` a `placa-8.stl` | a outra fileira (a 5 faz par com a 1, e assim por diante) |
+| `pe-pino-38.stl` | pé com pinos (15) |
+| `pe-pino-32.stl` | pé mais baixo, para apoiar sobre um remendo de 6 mm no fundo (2) |
 
-As posições dos pés estão em [`desenhos/planta-fundo.png`](../desenhos/planta-fundo.png). Os remendos e travas desenhados são os do aquário deste projeto: ajuste `cad/gerar_planta_fundo.py` ao seu. Vede as emendas e a borda com fita de alumínio.
+As posições dos pés estão em [`desenhos/planta-fundo.png`](../desenhos/planta-fundo.png) e vêm da lista `PES` de `cad/gerar_piso_teste.py`. Os remendos e travas desenhados são os do aquário deste projeto: ajuste `cad/gerar_planta_fundo.py` ao seu.
 
-**Estado:** encaixe do pino, teste de peso (cerca de 5 kg por 1 a 2 dias) e as outras 6 placas ainda não foram feitos. A placa 1 fatiada deu 105 g e 3 h.
+**Ordem sugerida:** cupom, placa 1 e os 5 pés dela, teste de peso, e só então o resto. Ao tirar cada peça da mesa, escreva o número por baixo e uma seta indicando a mesma parede em todas. O conjunto usa cerca de 0,9 kg de PLA. Com 2 paredes, as placas 1 e 5 dão 105 g e 3 h cada.
+
+**Montagem prevista (ainda não feita):**
+
+1. Quadro de EPDM de 3 mm entre o piso e o duto: 130 × 130 por fora, abertura de 90 × 90, com os 4 furos a 120 mm entre si.
+2. Fita *silver tape* sobre a emenda das placas 1 e 5, sem cobrir os furos-guia.
+3. 4 parafusos de madeira (~3,5 × 16), 2 em cada placa, apertando só até o EPDM ficar com cerca de 2 mm.
+4. Fita nas demais emendas e na borda.
+
+**Estado:** encaixe do pino e teste de peso da placa 1 aprovados; as outras 7 placas estão em impressão. Veja [validacao.md](validacao.md).

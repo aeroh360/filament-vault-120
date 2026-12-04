@@ -18,9 +18,7 @@ TRAVAS = {"C": box(316, 0, 466, 35), "D": box(316, 248, 466, 283)}      # posica
 JX, JU = [0, 248, 426.3, 604.7, 783], [0, 141.5, 283]
 FUROS = [(271, 141.5), (475, 141.5), (679, 141.5)]
 R_TOPO, R_BASE = 20, 16
-PES = [(20, 55.5), (100, 55.5), (20, 141.5), (20, 223), (100, 223),
-       (248, 60), (221, 141.5), (248, 223)] + [(x, u) for x in (426.3, 604.7, 763) for u in (60, 141.5, 223)]
-PES[PES.index((426.3, 141.5))] = (423, 141.5)      # fora do furo da segunda torre
+from gerar_piso_teste import PES, PES_BAIXOS
 
 
 def altura(x, u):
@@ -36,6 +34,7 @@ for x, u in PES:
     assert altura(x, u) is not None, ("pe na borda de remendo/trava", x, u)
     assert all(Point(x, u).distance(Point(f)) >= 30 + R_TOPO - 0.5 for f in FUROS), ("pe sob furo", x, u)
 assert max(b - a for a, b in zip(JX, JX[1:])) <= 250
+assert [p for p in PES if altura(*p) == 32] == PES_BAIXOS
 
 fig, ax = plt.subplots(figsize=(14, 6.6))
 ax.set_aspect("equal"); ax.axis("off")
