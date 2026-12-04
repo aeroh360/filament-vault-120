@@ -38,7 +38,7 @@ A pilha da zona técnica, de baixo para cima: piso de MDF, duto, cooler (25,1 mm
 
 Registro do que foi tentado, para quem quiser adaptar:
 
-- **Piso impresso:** alternativa em teste quando não se consegue o corte do MDF (veja [montagem.md](montagem.md#piso-impresso-em-teste)). Os desenhos em `desenhos/vault120_*` ainda mostram o MDF e o cooler de 38 mm.
+- **Piso impresso:** alternativa para quando não se consegue o corte do MDF (veja [montagem.md](montagem.md#piso-impresso)). Os desenhos em `desenhos/vault120_*` ainda mostram o MDF e o cooler de 38 mm.
 - **Piso em acrílico:** inviável de conseguir. Trocado por PVC espumado e depois por MDF de 6 mm, que o fornecedor corta a laser. O MDF absorve umidade: todas as faces, bordas e paredes dos furos precisam ser seladas com tinta e curadas por alguns dias antes de montar.
 - **Cartucho de sílica em tubos de PVC, com telas e cordas:** complicado demais para trocar. Trocado por uma gaveta única.
 - **Gaveta horizontal:** não cabia na zona técnica (sobrava 11 mm até o vidro). Trocada pela gaveta vertical sobre o cooler.

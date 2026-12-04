@@ -2,6 +2,10 @@
 
 Testado em bancada. Ainda não testado com o cofre montado.
 
+## Alimentação
+
+Duas fontes separadas: uma de **12 V** para o cooler e um **carregador de celular** na USB do NodeMCU. O GND das duas precisa ser comum.
+
 ## Ligações
 
 Cooler de 4 fios PWM de 92 mm (Delta AUB0912VH, 12 V, 0,6 A). Identifique cada pino pela **posição no conector**, não pela cor: o pino 1 fica ao lado do chanfro da carcaça.
@@ -17,7 +21,8 @@ Cooler de 4 fios PWM de 92 mm (Delta AUB0912VH, 12 V, 0,6 A). Identifique cada p
 flowchart LR
   F[Fonte 12 V] -->|+12 V| C[Cooler 4 fios]
   F ---|GND comum| C
-  F ---|GND comum| E[NodeMCU, alimentado por USB]
+  F ---|GND comum| E[NodeMCU]
+  U[Carregador USB] -->|5 V| E
   C -->|pino 3, tacômetro| E
   E -->|D5, pelo diodo| C
 ```
