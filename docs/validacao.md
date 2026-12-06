@@ -24,8 +24,8 @@ Atualizado em 06/12/2026. Este projeto é construído e testado passo a passo; a
 | Fixação do cooler com os parafusos | Pendente |
 | ESPHome (PWM pelo diodo, tacômetro) | **Testado em bancada** |
 | Modo de segurança (10 min → 40 %) | **Testado** |
-| Fluxo do Node-RED | **Validado com a caixa montada** (06/12/2026): leu 23 %, calculou 0 % e enviou o comando; o cooler obedeceu depois de corrigido o fio do PWM |
-| Fio do PWM | Estava **solto do D5** na montagem: o cooler ficou a ~4.940 RPM com 0 % comandado e o modo de segurança não reduzia. Reconectado, 0 % = 1.854 RPM (bancada: 1.842) |
+| Fluxo do Node-RED | **Validado com a caixa montada** (06/12/2026): leu 23 %, calculou o mínimo e enviou o comando; o cooler obedeceu depois de corrigido o fio do PWM |
+| Fio do PWM | Estava **solto do D5** na montagem: o cooler ficou a ~4.940 RPM com o mínimo comandado e o modo de segurança não reduzia. Reconectado, o mínimo = 1.854 RPM (bancada: 1.842). O mínimo do controle passou de 0 % para 30 %, para a tela não mostrar 0 % com 1.850 RPM |
 | Avisos | Criados, desativados até a umidade se mostrar estável |
 | Umidade em operação | **Primeira medição (05–06/12/2026):** 500 g de sílica nova e lacrada na gaveta, sensor sob a trava do fundo. Antes de fechar a instalação a umidade ficou em 74 %; depois, 40 % em cerca de 3 minutos, 19 % em cerca de 12 e **17 % em cerca de 20 minutos**, com o cooler no mínimo. É uma medição curta: falta observar horas e dias, e o efeito da carga completa de carretéis |
 

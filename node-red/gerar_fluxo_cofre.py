@@ -21,7 +21,7 @@ if (ur > 25) secando = true;
 else if (ur < 18) secando = false;   // entre 18 e 25 mantem o estado
 context.set('secando', secando);
 
-let v = 0;                           // 0 % = rotacao minima do cooler
+let v = 30;                          // 30 % = rotacao minima do cooler (~1850 RPM)
 if (secando) v = ur > 40 ? 100 : ur > 30 ? 70 : ur > 25 ? 50 : 40;
 
 node.status({text: `UR ${ur} % -> cooler ${v} %`});
