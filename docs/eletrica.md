@@ -1,6 +1,6 @@
 # Elétrica e controle
 
-Testado em bancada. Ainda não testado com o cofre montado.
+Testado em bancada e na primeira operação com o cofre montado (05–06/12/2026).
 
 ## Alimentação
 
@@ -54,7 +54,16 @@ Antes de ligar o tacômetro, confira que o pino 3 não passa de 3,3 V.
 2. O Node-RED aplica histerese: começa a secar acima de 25 % e volta ao mínimo abaixo de 18 %. Secando: 40 % até 25 % de umidade, 50 % até 30 %, 70 % até 40 % e 100 % acima disso.
 3. O fluxo reenvia o comando a cada 5 minutos.
 4. **Modo de segurança** (testado): 10 minutos sem comando, o ESP leva o cooler a 40 %.
-5. Avisos (cooler parado ou offline; umidade acima de 40 % por 30 minutos) nascem **desativados**: ligue depois de montar.
+5. Avisos (cooler parado ou offline; umidade acima de 40 % por 30 minutos) nascem **desativados**: ligue depois que a umidade se mostrar estável.
+6. O estado "secando" fica só na memória do Node-RED. Depois de um reinício ou de um deploy, se a umidade estiver entre 18 e 25 %, o fluxo assume "não está secando" e comanda 0 % (rotação mínima). Se passar de 25 %, volta a subir sozinho.
+
+## Diagnóstico: o cooler não obedece
+
+Sintoma visto na montagem: com 0 % comandado o cooler seguiu a **~4.940 RPM**, e o modo de segurança (40 % depois de 10 min sem comando) também não reduziu nada. Um cooler de 4 fios corre a toda velocidade quando o pino 4 (PWM) não recebe sinal.
+
+1. No Home Assistant, ponha "Cooler velocidade" em 50 % e espere 20 s. O RPM deve cair para cerca de 3.000.
+2. Se não cair, confira o fio do diodo entre o **D5** e o pino 4 do cooler: conector solto ou diodo invertido (faixa do lado do D5).
+3. Neste projeto o fio estava desconectado do D5. Reconectado, 0 % deu 1.854 RPM, igual ao da bancada.
 
 ## Arquivos
 

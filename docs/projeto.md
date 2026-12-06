@@ -29,6 +29,7 @@
 - **Tampa da gaveta** (`tampa-gaveta.stl`): flange de 120 × 120 mm com fita de EPDM, que fecha a abertura de 100 × 100 da tampa T.
 - **Adaptador** (`adaptador-gaveta.stl`): base de 114 mm com abertura redonda Ø88, degrau onde a gaveta assenta e luva quadrada de 94 mm onde ela entra com folga de 1 mm. Os 4 furos dos cantos (a ±53 mm do centro, Ø4,5) ficam fora do corpo do cooler.
 - **Duto** (`duto.stl`): tubo quadrado de paredes de 2 mm. Flange de baixo de 130 mm com 4 furos Ø4,2 para parafusos de madeira no MDF. Alargamento a 45° no alto até o flange de 114 mm, com 4 furos-guia Ø3,4.
+- **Tampa T impressa** (`tampa-T-A.stl`, `tampa-T-B.stl`, `tala.stl`, `ponte.stl`): placa de 178 × 298 × 6 mm em duas metades unidas por meia-madeira e reforçadas por uma tala colada por baixo; uma ponte de 16,5 mm sobre as travas de vidro ampara a emenda. O resto da tampa é um vidro de 4 mm. Detalhes em [montagem.md](montagem.md#tampa).
 - **Pé do piso** (`pe-piso.stl`): coluna de Ø24 com aba de Ø32, colada ao vidro com fita dupla-face.
 - **Anel de borda** (`anel-borda.stl`): anel Ø200/Ø192 × 4 mm, com 6 ranhuras de 10 mm. Apoia só na borda do flange do carretel, que tem o mesmo diâmetro nas marcas testadas, e abre a folga por onde o ar sai entre os carretéis.
 
