@@ -47,7 +47,7 @@ number:
     name: "Cooler velocidade"
     id: velocidade_cooler
     unit_of_measurement: "%"
-    min_value: 0
+    min_value: 30                 # o cooler nao gira abaixo de ~1850 RPM (= 30 %): o controle nao oferece valores que nao existem
     max_value: 100
     step: 5
     optimistic: true
