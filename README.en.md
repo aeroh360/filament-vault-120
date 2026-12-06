@@ -4,7 +4,7 @@ A 3D-printer filament dry box built inside an **80 × 30 × 50 cm glass aquarium
 
 > Documentation is in Brazilian Portuguese ([README.md](README.md) and [docs/](docs)). This page is a summary.
 
-**Status: work in progress.** Electronics and control were bench-tested. Do not wire the fan PWM pin straight to the ESP8266 (it sat at 4.02 V): use a signal diode, see [docs/eletrica.md](docs/eletrica.md). A printed floor (alternative to MDF, 8 plates) passed the pin fit and a first bench load test on plate 1; the remaining plates are being printed. The technical-zone parts (adapter, drawer, duct) are being printed and checked one by one. See [docs/validacao.md](docs/validacao.md) for what was tested and what is still open. Nothing has been measured in operation yet: 20 % RH is the design goal, not a result.
+**Status: assembled, first test running.** Electronics and control were bench-tested. Do not wire the fan PWM pin straight to the ESP8266 (it sat at 4.02 V): use a signal diode, see [docs/eletrica.md](docs/eletrica.md). The printed floor (alternative to MDF, 8 plates) and the printed lid section are built; the glass part of the lid is not installed yet. In the first run (2026-12-06), with 500 g of new silica, the humidity inside the box dropped from 74 % to **17 % in about 20 minutes**. This is a short measurement, not a steady-state result: 20 % RH over days is still unproven. See [docs/validacao.md](docs/validacao.md) for what was tested and what is still open. If the fan ignores the commanded speed, check the PWM wire to D5 first (see the diagnostics section in [docs/eletrica.md](docs/eletrica.md)).
 
 ## How it works
 

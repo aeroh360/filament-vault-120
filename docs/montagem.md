@@ -44,7 +44,7 @@ Estimativas do Bambu Studio (varia com o filamento): adaptador sozinho 37 g em 1
 3. Prenda o duto ao piso com 4 parafusos de madeira (~3,5 × 16) pela aba de 130 mm, alinhado à janela de 80 × 80.
 4. Ponha o cooler sobre o flange do duto, **sem espuma nas faces**, com a entrada de ar para cima e o lado do adesivo (saída do ar) para baixo. O cabo sai pelo entalhe da [luva de vedação](#luva-de-vedação-do-cooler). Ponha o adaptador por cima e prenda tudo com os 4 parafusos autoatarraxantes dos cantos.
 5. Monte as torres: carretel, anel de borda, carretel, e assim por diante, centradas nos furos Ø60 do piso.
-6. Encaixe a gaveta de sílica na luva e feche com a tampa T e a tampa da gaveta. Passe os cabos pelo passa-cabos Ø20 da tampa T.
+6. Encaixe a gaveta de sílica na luva e feche com a tampa T e a tampa da gaveta (veja [Tampa](#tampa)). Passe os cabos pelo furo de Ø20 da tampa T e vede.
 
 ## Cabo do cooler
 
@@ -59,7 +59,7 @@ O cooler usado mede **25,1 mm** de espessura, não os 38 mm previstos no duto. A
 
 ## Piso impresso
 
-Alternativa ao piso de MDF, para quem não consegue o corte: 8 placas de 8 mm (pele de 3 mm e nervuras), impressas com a face de cima na mesa e sem suporte, apoiadas em 17 pés com 4 pinos. O topo continua 46 mm acima do vidro, com pés de 38 mm.
+Alternativa ao piso de MDF, para quem não consegue o corte (é o que foi montado neste projeto): 8 placas de 8 mm (pele de 3 mm e nervuras), impressas com a face de cima na mesa e sem suporte, apoiadas em 17 pés com 4 pinos. O topo continua 46 mm acima do vidro, com pés de 38 mm.
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -73,11 +73,51 @@ As posições dos pés estão em [`desenhos/planta-fundo.png`](../desenhos/plant
 
 **Ordem sugerida:** cupom, placa 1 e os 5 pés dela, teste de peso, e só então o resto. Ao tirar cada peça da mesa, escreva o número por baixo e uma seta indicando a mesma parede em todas. O conjunto usa cerca de 0,9 kg de PLA. Com 2 paredes, as placas 1 e 5 dão 105 g e 3 h cada.
 
-**Montagem prevista (ainda não feita):**
+**Montagem (feita em 05/12/2026):**
 
 1. Quadro de EPDM de 3 mm entre o piso e o duto: 130 × 130 por fora, abertura de 90 × 90, com os 4 furos a 120 mm entre si.
-2. Fita *silver tape* sobre a emenda das placas 1 e 5, sem cobrir os furos-guia.
+2. Fita *silver tape* sobre a emenda das placas 1 e 5, sem cobrir os furos-guia, e nas demais emendas.
 3. 4 parafusos de madeira (~3,5 × 16), 2 em cada placa, apertando só até o EPDM ficar com cerca de 2 mm.
-4. Fita nas demais emendas e na borda.
+4. Tira de EPDM adesivo (3 × 10 mm, uma face com cola) em todo o contorno do piso, entre as placas e o vidro, para fechar as frestas laterais (cerca de 3 mm de cada lado e 2,5 mm em cada ponta, com o vão interno de 788 × 288 mm medido). Centralize o piso.
 
-**Estado:** encaixe do pino e teste de peso da placa 1 aprovados; as outras 7 placas estão em impressão. Veja [validacao.md](validacao.md).
+**Teste do ar, com o piso completo e sem tampa:** tirinhas de papel sobre os 3 furos. A 100 % o ar sopra bem nos 3. A 50 % o último furo recebe um pouco menos, mas com fluxo bem perceptível; por isso não foi preciso anel redutor nos furos.
+
+**Estado:** as 8 placas estão impressas e montadas. Veja [validacao.md](validacao.md).
+
+## Tampa
+
+A tampa tem duas partes. **T** é impressa e fica perto do duto: leva a abertura da gaveta (100 × 100) e o furo de cabos. **R** é um vidro liso de 4 mm que cobre o resto. Ambas apoiam na **borda do aquário** sobre a fita de EPDM; a ponte impressa só ampara a emenda por baixo.
+
+| Peça | Arquivo | Medidas |
+|---|---|---|
+| Metade A (frente) | `tampa-T-A.stl` | 178 × 154 × 6 mm |
+| Metade B (fundo) | `tampa-T-B.stl` | 178 × 154 × 6 mm, modelada **virada** para imprimir sem suporte |
+| Tala | `tala.stl` | 30 × 20 × 3 mm |
+| Ponte | `ponte.stl` | 250 × 16,5 × 12 mm, imprime deitada |
+| Vidro R | `desenhos/vidro_tampa_vidracaria.pdf` | 619 × 298 × 4 mm, bordas lapidadas, até 1 mm menor, nunca maior |
+
+As duas metades se unem por uma **emenda a meia-madeira** de 10 mm no meio (y = 149 mm). Desenhos: [`previa-tampas.png`](../desenhos/previa-tampas.png), [`montagem-tampa.png`](../desenhos/montagem-tampa.png) e [`tala-posicao.png`](../desenhos/tala-posicao.png).
+
+Medidas do aquário usadas (externo 800 × 300 mm, vidro de 5,9 mm): do topo do piso até a borda, 453 mm; da borda até o topo das travas de vidro, 15 mm; as travas começam a 33 mm do vidro da ponta; do vidro da ponta ao centro do duto, 90 mm. Confira as suas antes de gerar.
+
+### Montagem da tampa T
+
+1. **Encaixe a seco.** A metade A com a face que tocou a mesa para **baixo**; a B por cima, com a face que tocou a mesa para **cima**. O degrau da B deita sobre o da A e as bordas ficam no mesmo nível.
+2. **Prenda a emenda por cima** com *silver tape*, vire a tampa e cole a **tala** atravessada na emenda, na faixa entre o furo de cabos e a abertura, com cola de cianoacrilato (pouca, em gotas). Por baixo a emenda não fica no meio da tala: 15 mm ficam de um lado e 5 mm do outro, como no desenho.
+3. **Ponte.** Ponha a ponte atravessada nas duas travas de vidro, a uns 15 cm da ponta do duto, sob a emenda. Ela tem 16,5 mm de altura e as travas ficam a 15 mm da borda, então a tampa ainda assenta na borda; uma ponte mais alta levantaria a tampa e abriria a vedação.
+4. **EPDM** (3 × 10 mm, adesivo) em toda a volta da borda de vidro, **sem esticar**, com as pontas encostadas nos cantos. Limpe o vidro com álcool antes.
+5. Apoie a tampa T e depois o vidro R, com cerca de 1 mm entre eles, e vede a junta com *silver tape*.
+
+### Pontos de vazamento a vedar
+
+Borda de EPDM, emenda A–B, junta T–R, furo de cabos e tampa da gaveta (com EPDM por baixo do flange).
+
+### Furo de cabos (Ø20)
+
+Sem prensa-cabo: passe os cabos, enrole a tira de EPDM em volta deles (cola para dentro, também entre os cabos) até formar uma rolha de 21 a 22 mm, empurre no furo girando e cubra com *silver tape*. Silicone também serve; deixe curar antes de fechar.
+
+Se preferir um **prensa-cabo**: o que foi medido tem rosca de 20,3 mm e porca de 26,7 mm. Na posição atual do furo a porca bate no EPDM da borda, na tala e no flange da tampa da gaveta. Seria preciso mover o furo para a faixa do fundo (cerca de 4 cm da ponta, em torno de y = 235 mm, Ø20,5) e reimprimir só a metade B.
+
+### Sensor de umidade
+
+Colado com a fita VHB do próprio sensor **sob a trava do fundo**, a uns 25 cm da ponta do duto, com as fendas para baixo. Perto da entrada da gaveta o sensor leria otimista, porque ali o ar acabou de passar pela sílica. O corpo do sensor não passa pelo furo de Ø20: passe só o conector até o lado de fora (cabo de 45 cm é suficiente).
