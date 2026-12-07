@@ -24,9 +24,8 @@ Imprimir uma peça pequena de cada vez e testar o encaixe antes das grandes.
 | 1 | `adaptador-gaveta.stl` (+ 1 `anel-borda.stl` para testar) | luva para cima |
 | 2 | `gaveta.stl` sozinha | em pé, aba de 5 mm |
 | 3 | `duto.stl` sozinho | em pé, aba de 5 mm |
-| 4 | `tampa-gaveta.stl` + 8 `pe-piso.stl` | |
-| 5 | 9 `pe-piso.stl` + 1 `anel-borda.stl` | |
-| 6 a 15 | 1 `anel-borda.stl` por mesa (total 12) | |
+| 4 | `tampa-gaveta.stl` | |
+| 5 em diante | 1 `anel-borda.stl` por mesa (total 12) | |
 
 Estimativas do Bambu Studio (varia com o filamento): adaptador sozinho 37 g em 1h07; gaveta 155 g em 4h51; duto 201 g em 5h02.
 
@@ -39,8 +38,8 @@ Estimativas do Bambu Studio (varia com o filamento): adaptador sozinho 37 g em 1
 
 ## Montagem
 
-1. Sele o MDF (piso e tampas) com tinta em todas as faces, bordas e furos e deixe curar.
-2. Cole os pés ao vidro com fita dupla-face, nas posições da folha 4 do desenho, e apoie o piso neles.
+1. Monte o piso (veja [Piso impresso](#piso-impresso)).
+2. Cole os pés ao vidro com fita dupla-face, nas posições de [`planta-fundo.png`](../desenhos/planta-fundo.png), e apoie as placas neles.
 3. Prenda o duto ao piso com 4 parafusos de madeira (~3,5 × 16) pela aba de 130 mm, alinhado à janela de 80 × 80.
 4. Ponha o cooler sobre o flange do duto, **sem espuma nas faces**, com a entrada de ar para cima e o lado do adesivo (saída do ar) para baixo. O cabo sai pelo entalhe da [luva de vedação](#luva-de-vedação-do-cooler). Ponha o adaptador por cima e prenda tudo com os 4 parafusos autoatarraxantes dos cantos.
 5. Monte as torres: carretel, anel de borda, carretel, e assim por diante, centradas nos furos Ø60 do piso.
@@ -59,7 +58,7 @@ O cooler usado mede **25,1 mm** de espessura, não os 38 mm previstos no duto. A
 
 ## Piso impresso
 
-Alternativa ao piso de MDF, para quem não consegue o corte (é o que foi montado neste projeto): 8 placas de 8 mm (pele de 3 mm e nervuras), impressas com a face de cima na mesa e sem suporte, apoiadas em 17 pés com 4 pinos. O topo continua 46 mm acima do vidro, com pés de 38 mm.
+8 placas de 8 mm (pele de 3 mm e nervuras), impressas com a face de cima na mesa e sem suporte, apoiadas em 17 pés com 4 pinos. O topo fica 46 mm acima do vidro do fundo, com pés de 38 mm.
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -94,7 +93,7 @@ A tampa tem duas partes. **T** é impressa e fica perto do duto: leva a abertura
 | Metade B (fundo) | `tampa-T-B.stl` | 178 × 154 × 6 mm, modelada **virada** para imprimir sem suporte |
 | Tala | `tala.stl` | 30 × 20 × 3 mm |
 | Ponte | `ponte.stl` | 250 × 16,5 × 12 mm, imprime deitada |
-| Vidro R | `desenhos/vidro_tampa_vidracaria.pdf` | 619 × 298 × 4 mm, bordas lapidadas, até 1 mm menor, nunca maior |
+| Vidro R | `desenhos/vidro_tampa_vidracaria.pdf` | 622 × 302 × 4 mm, bordas lapidadas, até 1 mm menor |
 
 As duas metades se unem por uma **emenda a meia-madeira** de 10 mm no meio (y = 149 mm). Desenhos: [`previa-tampas.png`](../desenhos/previa-tampas.png), [`montagem-tampa.png`](../desenhos/montagem-tampa.png) e [`tala-posicao.png`](../desenhos/tala-posicao.png).
 
@@ -106,7 +105,7 @@ Medidas do aquário usadas (externo 800 × 300 mm, vidro de 5,9 mm): do topo do 
 2. **Prenda a emenda por cima** com *silver tape*, vire a tampa e cole a **tala** atravessada na emenda, na faixa entre o furo de cabos e a abertura, com cola de cianoacrilato (pouca, em gotas). Por baixo a emenda não fica no meio da tala: 15 mm ficam de um lado e 5 mm do outro, como no desenho.
 3. **Ponte.** Ponha a ponte atravessada nas duas travas de vidro, a uns 15 cm da ponta do duto, sob a emenda. Ela tem 16,5 mm de altura e as travas ficam a 15 mm da borda, então a tampa ainda assenta na borda; uma ponte mais alta levantaria a tampa e abriria a vedação.
 4. **EPDM** (3 × 10 mm, adesivo) em toda a volta da borda de vidro, **sem esticar**, com as pontas encostadas nos cantos. Limpe o vidro com álcool antes.
-5. Apoie a tampa T e depois o vidro R, com cerca de 1 mm entre eles, e vede a junta com *silver tape*.
+5. Apoie a tampa T e depois o vidro R, encostado nela, e vede a junta com *silver tape*. O vidro passa cerca de 1 mm das bordas do aquário. Para abrir o vidro é preciso descolar a fita; a troca da sílica é pela T e não mexe nele.
 
 ### Pontos de vazamento a vedar
 

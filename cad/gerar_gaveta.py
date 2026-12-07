@@ -1,7 +1,7 @@
 """Gaveta vertical de silica + adaptador do cooler + duto (Filament Vault 120). Medidas em mm.
 
 Pilha (de baixo para cima), eixo comum no centro da janela 80x80 do piso:
-  duto (flange 130 sobre o MDF) -> cooler 92x92x38 -> adaptador (luva quadrada) -> gaveta 92x92 -> tampa
+  duto (flange 130 sobre o piso) -> cooler 92x92x38 -> adaptador (luva quadrada) -> gaveta 92x92 -> tampa
 A gaveta entra de cima pela abertura 100x100 da tampa T e se apoia na luva do adaptador; a tampa
 (flange 120x120 com EPDM) fecha a abertura. O ar entra pelas frestas laterais no alto da gaveta,
 atravessa a silica de cima para baixo e sai pela grelha do fundo para o cooler.
@@ -21,7 +21,7 @@ import malha_stl as gb  # noqa: E402
 STL_DIR = os.path.join(HERE, "..", "stl")
 DES_DIR = os.path.join(HERE, "..", "desenhos")
 
-PLATE_TOP = float(os.environ.get("PLATE_TOP", 41.0))
+PLATE_TOP = float(os.environ.get("PLATE_TOP", 52.0))
 LID_UNDER = 503.0                    # face de baixo da tampa T (aro 500 + EPDM 3)
 # ---- gaveta
 G_OUT, G_WALL = 92.0, 1.6
@@ -44,7 +44,7 @@ CLAMP_D, CLAMP_PILOT = 4.5, 3.4
 FAN_T = 38.0
 # ---- duto
 D_IN, D_OUT, D_WALL = 86.0, 90.0, 2.0
-D_FOOT, D_FOOT_T, D_FOOT_HOLE = 130.0, 3.0, 4.2      # flange de baixo (parafusos de madeira no MDF)
+D_FOOT, D_FOOT_T, D_FOOT_HOLE = 130.0, 3.0, 4.2      # flange de baixo (parafusos de madeira no piso)
 D_FOOT_POS = 60.0
 D_TOP_T, D_SKIRT = 3.0, 11
 # ---- tampa
@@ -159,11 +159,6 @@ def luva():
     return [(anel.difference(entalhe), 0.0, LUVA_NOTCH_D), (anel, LUVA_NOTCH_D, LUVA_H)]
 
 
-def pe(h=40.0):
-    """Pe do piso: Ø24 com aba Ø32 x 2 (cola no vidro com fita dupla-face); topo plano para o MDF."""
-    return [(C(16.0), 0.0, 2.0), (C(12.0), 2.0, h)]
-
-
 def anel_borda():
     """Anel de borda Ø200/Ø192 x 4 entre rolos: toca so' a borda externa (igual em todas as marcas);
     6 ranhuras (10 mm) por onde o ar sai; base continua de 0,8 mm mantem tudo numa peca."""
@@ -174,7 +169,7 @@ def anel_borda():
 
 
 def main():
-    saidas = {"anel-borda.stl": anel_borda(), "pe-piso.stl": pe(float(os.environ.get("FEET_H", 40.0))), "gaveta.stl": gaveta(), "tampa-gaveta.stl": tampa(), "adaptador-gaveta.stl": adaptador(), "duto.stl": duto(), "luva-cooler.stl": luva()}
+    saidas = {"anel-borda.stl": anel_borda(), "gaveta.stl": gaveta(), "tampa-gaveta.stl": tampa(), "adaptador-gaveta.stl": adaptador(), "duto.stl": duto(), "luva-cooler.stl": luva()}
     for nome, cam in saidas.items():
         gb.gravar(malha(cam), os.path.join(STL_DIR, nome))
         v = volume(cam)
@@ -186,74 +181,6 @@ def main():
           f"topo da alca z={Z_DUTO_TOP + GAV_BOTTOM_ABOVE_DUTO + G_TOTAL:.0f}; tampa por baixo em z={LID_UNDER:.0f}")
     print(f"folga gaveta-luva: {(AD_ID - G_OUT) / 2:.2f} mm por lado | furo de fixacao x parede da luva: {CLAMP - CLAMP_D / 2 - (AD_ID / 2 + AD_WALL):.2f} mm")
     print(f"abertura da tampa T 100: folga {(100 - G_OUT) / 2:.1f} mm por lado; flange {CAP_L} cobre {(CAP_L - 100) / 2:.0f} mm de cada lado")
-    previa()
-
-
-def previa():
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    from matplotlib.patches import Rectangle
-    fig, ax = plt.subplots(1, 2, figsize=(15, 9), gridspec_kw={"width_ratios": [1.1, 1]})
-    a = ax[0]
-    zb = Z_DUTO_TOP + GAV_BOTTOM_ABOVE_DUTO
-
-    def R(x0, x1, z0, z1, fc, hatch=None, lw=0.6, ls="-"):
-        a.add_patch(Rectangle((x0, z0), x1 - x0, z1 - z0, fc=fc, ec="k", lw=lw, hatch=hatch, ls=ls))
-    R(-60, 60, PLATE_TOP - 6, PLATE_TOP, "#9a9a9a")                         # MDF 6
-    R(-D_FOOT / 2, -D_IN / 2, PLATE_TOP, PLATE_TOP + 3, "#d8d8d8"); R(D_IN / 2, D_FOOT / 2, PLATE_TOP, PLATE_TOP + 3, "#d8d8d8")
-    R(-D_OUT / 2, -D_IN / 2, PLATE_TOP + 3, Z_DUTO_TOP - 14, "#d8d8d8"); R(D_IN / 2, D_OUT / 2, PLATE_TOP + 3, Z_DUTO_TOP - 14, "#d8d8d8")
-    R(-AD_FLANGE / 2, -D_IN / 2, Z_DUTO_TOP - 3, Z_DUTO_TOP, "#d8d8d8"); R(D_IN / 2, AD_FLANGE / 2, Z_DUTO_TOP - 3, Z_DUTO_TOP, "#d8d8d8")
-    R(-46, 46, Z_DUTO_TOP, Z_DUTO_TOP + FAN_T, "#ececec")                   # cooler
-    R(-AD_FLANGE / 2, -AD_OPENING_D / 2, Z_DUTO_TOP + FAN_T, Z_DUTO_TOP + FAN_T + 3, "#d8d8d8"); R(AD_OPENING_D / 2, AD_FLANGE / 2, Z_DUTO_TOP + FAN_T, Z_DUTO_TOP + FAN_T + 3, "#d8d8d8")
-    R(-48.6, -44, Z_DUTO_TOP + FAN_T + 3, Z_DUTO_TOP + FAN_T + 6, "#bdbdbd"); R(44, 48.6, Z_DUTO_TOP + FAN_T + 3, Z_DUTO_TOP + FAN_T + 6, "#bdbdbd")
-    R(-48.6, -47, Z_DUTO_TOP + FAN_T + 6, Z_DUTO_TOP + FAN_T + 26, "#bdbdbd"); R(47, 48.6, Z_DUTO_TOP + FAN_T + 6, Z_DUTO_TOP + FAN_T + 26, "#bdbdbd")
-    R(-G_IN / 2, G_IN / 2, zb + G_FLOOR, zb + 142, "white", hatch="....", lw=0.3)   # silica
-    R(-46, -44.4, zb, zb + G_H_BODY, "k", lw=0.2); R(44.4, 46, zb, zb + G_H_BODY, "k", lw=0.2)
-    R(-G_IN / 2, G_IN / 2, zb, zb + G_FLOOR, "#9a9a9a", lw=0.3)
-    R(-46, -42, zb + G_SLOT_Z0, zb + G_H_BODY, "#6a6a6a", lw=0.3); R(42, 46, zb + G_SLOT_Z0, zb + G_H_BODY, "#6a6a6a", lw=0.3)
-    for s in (-1, 1):                                                       # alca
-        a.plot([s * 44, s * 23, s * 23], [zb + G_H_BODY, zb + G_H_BODY + 21, zb + G_H_BODY + 21], "k", lw=1.2)
-    R(-25, 25, zb + G_H_BODY + 21, zb + G_H_BODY + 26, "#6a6a6a", lw=0.5)
-    R(-100, -50, LID_UNDER, LID_UNDER + 6, "#b5b5b5"); R(50, 100, LID_UNDER, LID_UNDER + 6, "#b5b5b5")   # MDF tampa T (abertura 100)
-    R(-60, 60, LID_UNDER + 6, LID_UNDER + 9, "white", hatch="xxxx")                                      # flange da tampa
-    R(-35, 35, LID_UNDER + 9, LID_UNDER + 21, "white", hatch="xxxx")
-    a.set_xlim(-115, 115); a.set_ylim(PLATE_TOP - 15, LID_UNDER + 40); a.set_aspect("equal")
-    a.set_title(f"Corte do conjunto (z a partir do fundo externo; piso a {PLATE_TOP:.0f} mm)\nduto {H_DUTO:.0f} + cooler 38 + adaptador + gaveta {G_TOTAL:.0f}", fontsize=9)
-    a.tick_params(labelsize=7)
-    a.annotate("", xy=(105, PLATE_TOP), xytext=(105, Z_DUTO_TOP), arrowprops=dict(arrowstyle="<->", lw=0.6))
-    a.text(108, (PLATE_TOP + Z_DUTO_TOP) / 2, f"duto {H_DUTO:.0f}", rotation=90, va="center", fontsize=8)
-    a.text(108, Z_DUTO_TOP + 19, "cooler 38", rotation=90, va="center", fontsize=8)
-    a.text(108, zb + G_TOTAL / 2, f"gaveta {G_TOTAL:.0f}", rotation=90, va="center", fontsize=8)
-    a.text(0, zb + 150 - 4, "frestas de entrada", ha="center", fontsize=7)
-    a.text(0, zb + 70, "silica ate z=142 da gaveta", ha="center", fontsize=7, bbox=dict(fc="white", ec="none", pad=0.4))
-    b = ax[1]
-    b.set_aspect("equal"); b.axis("off")
-    g = gaveta()
-    from shapely.affinity import translate
-    import matplotlib.patches as mp
-    from matplotlib.path import Path
-
-    def draw(axx, geom, fc, dx=0.0, dy=0.0):
-        for p in gb.poligonos(translate(geom, dx, dy)):
-            verts, codes = [], []
-            for ring in [p.exterior, *p.interiors]:
-                co = list(ring.coords)
-                verts += co
-                codes += [Path.MOVETO] + [Path.LINETO] * (len(co) - 2) + [Path.CLOSEPOLY]
-            axx.add_patch(mp.PathPatch(Path(verts, codes), fc=fc, ec="k", lw=0.5))
-    draw(b, g[0][0], "#d8d8d8", -60, 60)                                    # fundo da gaveta (grelha)
-    draw(b, g[2][0], "#d8d8d8", 60, 60)                                     # banda de frestas
-    ad = adaptador()
-    draw(b, ad[0][0], "#d8d8d8", -60, -60)
-    draw(b, duto()[0][0], "#d8d8d8", 60, -60)
-    b.text(-60, 5, "grelha do fundo da gaveta", ha="center", fontsize=8)
-    b.text(60, 5, "frestas do alto da gaveta (4 faces)", ha="center", fontsize=8)
-    b.text(-60, -128, "base do adaptador (clamp nos 4 cantos)", ha="center", fontsize=8)
-    b.text(60, -128, "flange de baixo do duto (parafusos no MDF)", ha="center", fontsize=8)
-    b.set_xlim(-125, 125); b.set_ylim(-135, 125)
-    fig.tight_layout()
-    fig.savefig(os.path.join(DES_DIR, "previa-gaveta.png"), dpi=100)
 
 
 if __name__ == "__main__":

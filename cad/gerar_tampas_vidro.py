@@ -13,7 +13,8 @@ from shapely.geometry import box
 import gerar_gaveta as g
 from gerar_piso_teste import desenhar
 
-LT, LR, D, E, MEIO, SOBRE = 178.0, 619.0, 298.0, 6.0, 149.0, 5.0
+LT, D, E, MEIO, SOBRE = 178.0, 298.0, 6.0, 149.0, 5.0    # tampa T impressa
+LR, DR = 622.0, 302.0                                      # vidro R: sobra ~1 mm por fora das bordas
 ABERTURA = box(43.5, 102, 137.5, 196).buffer(3)          # 100 x 100, cantos R3
 FURO = g.C(10, 18, 170)
 T = box(0, 0, LT, D).difference(ABERTURA).difference(FURO)
@@ -40,14 +41,14 @@ def cota(ax, x0, y0, x1, y1, txt, dx=0, dy=0):
 
 def vidro():
     fig, ax = plt.subplots(figsize=(11.7, 8.27))
-    ax.add_patch(Rectangle((0, 0), LR, D, fc="#eeeeee", ec="k", lw=2))
-    cota(ax, 0, -35, LR, -35, "619 mm")
-    cota(ax, -35, 0, -35, D, "298 mm")
-    ax.text(LR / 2, D / 2, "VIDRO LISO\nsem furos e sem recortes", ha="center", va="center", fontsize=14)
-    ax.text(0, D + 90, "PEDIDO: 1 vidro comum incolor, 4 mm", fontsize=16, fontweight="bold")
-    ax.text(0, D + 55, "Medida: 619 x 298 mm   (tolerancia: ate 1 mm para MENOS, nunca para mais)", fontsize=12)
-    ax.text(0, D + 25, "Bordas LAPIDADAS (sem canto vivo). Cantos em esquadro.", fontsize=12)
-    ax.set_xlim(-70, LR + 20); ax.set_ylim(-80, D + 130); ax.set_aspect("equal"); ax.axis("off")
+    ax.add_patch(Rectangle((0, 0), LR, DR, fc="#eeeeee", ec="k", lw=2))
+    cota(ax, 0, -35, LR, -35, "622 mm")
+    cota(ax, -35, 0, -35, DR, "302 mm")
+    ax.text(LR / 2, DR / 2, "VIDRO LISO\nsem furos e sem recortes", ha="center", va="center", fontsize=14)
+    ax.text(0, DR + 90, "PEDIDO: 1 vidro comum incolor, 4 mm", fontsize=16, fontweight="bold")
+    ax.text(0, DR + 55, "Medida: 622 x 302 mm   (tolerancia: ate 1 mm para MENOS, nunca para mais)", fontsize=12)
+    ax.text(0, DR + 25, "Bordas LAPIDADAS (sem canto vivo). Cantos em esquadro.", fontsize=12)
+    ax.set_xlim(-70, LR + 20); ax.set_ylim(-80, DR + 130); ax.set_aspect("equal"); ax.axis("off")
     fig.tight_layout()
     fig.savefig(os.path.join(g.DES_DIR, "vidro_tampa_vidracaria.pdf"))
     fig.savefig(os.path.join(g.DES_DIR, "vidro_tampa_vidracaria.png"), dpi=110)
@@ -60,13 +61,13 @@ def conjunto():
     ax.plot([0, LT], [MEIO - SOBRE, MEIO - SOBRE], "k:", lw=1)
     ax.plot([0, LT], [MEIO + SOBRE, MEIO + SOBRE], "k:", lw=1)
     ax.add_patch(Rectangle((30.5, 89), 120, 120, fc="none", ec="k", lw=1.2, ls="--"))
-    ax.add_patch(Rectangle((LT + 1, 0), LR, D, fc="#f4f4f4", ec="k", lw=1.2, hatch="//", alpha=0.5))
+    ax.add_patch(Rectangle((LT, -2), LR, DR, fc="#f4f4f4", ec="k", lw=1.2, hatch="//", alpha=0.5))
     for txt, x, y in [("METADE A", 89, 55), ("METADE B", 89, 260), ("abertura\n100 x 100\n(gaveta)", 90.5, 150),
-                      ("cabos O20", 24, 192), ("TAMPA R: VIDRO 619 x 298 x 4", LT + 1 + LR / 2, D / 2)]:
+                      ("cabos O20", 24, 192), ("TAMPA R: VIDRO 622 x 302 x 4", LT + LR / 2, D / 2)]:
         ax.text(x, y, txt, ha="center", va="center", fontsize=10, bbox=dict(fc="white", ec="none", pad=2))
     cota(ax, 0, -22, LT, -22, "178")
-    cota(ax, LT + 1, -22, LT + 1 + LR, -22, "619")
-    cota(ax, 0, D + 24, LT + 1 + LR, D + 24, "798 no total (1 mm entre as duas)")
+    cota(ax, LT, -22, LT + LR, -22, "622")
+    cota(ax, 0, D + 24, LT + LR, D + 24, "800 no total (vidro encostado na T)")
     cota(ax, -24, 0, -24, MEIO, "149")
     cota(ax, -24, MEIO, -24, D, "149")
     ax.set_title("Vista de cima. T impressa (esquerda, ponta do duto) e R de vidro. Pontilhado = emenda. Tracejado = flange da tampa da gaveta.")
