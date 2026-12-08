@@ -43,6 +43,7 @@ A troca da sílica não exige abrir o aquário: levanta-se a tampa pequena, tira
 | Luva de vedação do cooler | `luva-cooler.stl` | 1 |
 | Anel de borda Ø200 × 4 | `anel-borda.stl` | 12 |
 | Suporte do ímã do sensor de abertura (opcional) | `suporte-ima-tampa.stl` | 1 |
+| Pés do celular na tampa (opcional) | `pe-celular-direito.stl`, `pe-celular-esquerdo.stl` | 1 de cada |
 
 **Tampa:** `tampa-T-A.stl` e `tampa-T-B.stl` (metades que se unem por meia-madeira), `tala.stl` e `ponte.stl`. O resto é um vidro liso de 622 × 302 × 4 mm, pedido à vidraçaria (PDF em `desenhos/`). Veja [montagem.md](docs/montagem.md#tampa).
 
