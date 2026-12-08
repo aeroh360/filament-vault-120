@@ -120,3 +120,13 @@ Se preferir um **prensa-cabo**: o que foi medido tem rosca de 20,3 mm e porca de
 ### Sensor de umidade
 
 Colado com a fita VHB do próprio sensor **sob a trava do fundo**, a uns 25 cm da ponta do duto, com as fendas para baixo. Perto da entrada da gaveta o sensor leria otimista, porque ali o ar acabou de passar pela sílica. O corpo do sensor não passa pelo furo de Ø20: passe só o conector até o lado de fora (cabo de 45 cm é suficiente).
+
+### Sensor de abertura da tampa (opcional)
+
+Sonoff SNZB-04 na lateral, com as duas peças deitadas: o ímã em cima, no suporte `suporte-ima-tampa.stl` (sobe com a tampa), e o transmissor logo abaixo, na parede.
+
+1. Cole a aba do suporte sobre o vidro com dupla face (~1 mm), com a placa encostada na borda, e o ímã na placa, encostado por baixo no batente.
+2. Cole o transmissor direto na parede, com o topo cerca de 13 mm abaixo da face inferior da tampa, centrado no ímã e com as marcas voltadas para ele.
+3. Confira a leitura de aberto e fechado antes de fixar em definitivo.
+
+O suporte é para o vidro passando **2 mm** da parede no ponto de instalação; para outra sobra, gere com `SOBRA=<mm> python cad/gerar_suporte_ima.py`. PLA, 0,20 mm, 3 paredes, deitado de lado, sem suporte.
