@@ -30,7 +30,7 @@ Swapping the silica does not require opening the aquarium: lift the small lid, p
 
 ## Parts
 
-Printed in PLA (bed of 256 mm, e.g. Bambu Lab A1): drawer ×1, drawer lid ×1, fan adapter ×1, duct ×1, fan sleeve ×1, rim ring ×12, floor `placa-1` to `placa-8`, `pe-pino-38` ×15, `pe-pino-32` ×2, lid halves `tampa-T-A`/`B`, `tala`, `ponte`, and optionally `suporte-ima-tampa` (magnet bracket for a Sonoff SNZB-04 lid-open sensor). Glass: 622 × 302 × 4 mm. Other: 92 mm 4-wire PWM fan (12 V, 0.6 A), ESP8266/ESP32, Si7021 humidity sensor, 12 V supply, about 500 g of orange silica (the drawer holds about 0.8 kg), EPDM foam tape, screws.
+Printed in PLA (bed of 256 mm, e.g. Bambu Lab A1): drawer ×1, drawer lid ×1, fan adapter ×1, duct ×1, fan sleeve ×1, rim ring ×12, floor `placa-1` to `placa-8`, `pe-pino-38` ×15, `pe-pino-32` ×2, lid halves `tampa-T-A`/`B`, `tala`, `ponte`, and optionally `suporte-ima-tampa` (magnet bracket for a Sonoff SNZB-04 lid-open sensor) and `pe-celular-direito`/`esquerdo` (two lid-top phone feet). Glass: 622 × 302 × 4 mm. Other: 92 mm 4-wire PWM fan (12 V, 0.6 A), ESP8266/ESP32, Si7021 humidity sensor, 12 V supply, about 500 g of orange silica (the drawer holds about 0.8 kg), EPDM foam tape, screws.
 
 
 ## Regenerating the files
