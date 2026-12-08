@@ -135,4 +135,4 @@ O suporte é para o vidro passando **2 mm** da parede no ponto de instalação; 
 
 Dois pés colados com dupla face na tampa seguram um POCO X3 sem capinha, deitado e inclinado 15° para trás: `pe-celular-direito.stl` e `pe-celular-esquerdo.stl`. Botões para cima, cabo saindo pela direita e preso nas presilhas de trás. Cole com o celular já encaixado nos dois pés. Como a tampa abre girando pela borda de trás, deixe pelo menos 10 cm livres atrás.
 
-PLA ou PETG, 3 paredes, 15 a 20 % de preenchimento, deitado sobre o batente, sem suporte. Para outra espessura de aparelho: `ESP_CEL=<mm> python cad/gerar_suporte_celular.py`. O pé direito foi impresso e testado em 08/12/2026; o esquerdo é o espelho.
+PLA ou PETG, 3 paredes, 15 a 20 % de preenchimento, deitado sobre o batente, sem suporte. Para outra espessura de aparelho: `ESP_CEL=<mm> python cad/gerar_suporte_celular.py`. O esquerdo tem o encosto mais baixo (18 mm) para não bater na câmera, que fica nessa ponta. O pé direito foi impresso e testado em 08/12/2026.
